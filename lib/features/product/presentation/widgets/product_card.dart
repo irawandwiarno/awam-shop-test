@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shop_awan/helper/gap.dart';
@@ -55,9 +57,9 @@ class ProductCard extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            (product.discountPercentage >= 1
+                            (product.hasDiscount
                                 ? _discound(
-                                    price: product.price,
+                                    realPrice: product.realPrice,
                                     discountPercentage:
                                         product.discountPercentage)
                                 : Gap.all(0)),
@@ -141,28 +143,40 @@ class ProductCard extends StatelessWidget {
     );
   }
 
-  Widget _thumbnail({required thumbnail}) {
+  Widget _thumbnail({required String thumbnail}) {
+    final isLocal = !thumbnail.startsWith('http');
+
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
       child: AspectRatio(
         aspectRatio: 1,
-        child: CachedNetworkImage(
-          imageUrl: thumbnail,
-          fit: BoxFit.cover,
-          placeholder: (_, __) => Container(color: Colors.grey.shade100),
-          errorWidget: (_, __, ___) => Container(
-            color: Colors.grey.shade100,
-            child: const Icon(Icons.image_not_supported, color: Colors.grey),
-          ),
-        ),
+        child: isLocal
+            ? Image.file(
+                File(thumbnail),
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => _thumbnailError(),
+              )
+            : CachedNetworkImage(
+                imageUrl: thumbnail,
+                fit: BoxFit.cover,
+                placeholder: (_, __) => Container(color: Colors.grey.shade100),
+                errorWidget: (_, __, ___) => _thumbnailError(),
+              ),
       ),
     );
   }
 
-  Widget _discound({required price, required discountPercentage}) {
+  Widget _thumbnailError() {
+    return Container(
+      color: Colors.grey.shade100,
+      child: const Icon(Icons.image_not_supported, color: Colors.grey),
+    );
+  }
+
+  Widget _discound({required realPrice, required discountPercentage}) {
     return Row(children: [
       Text(
-        '\$${(price / (1 - (discountPercentage / 100))).toStringAsFixed(2)}',
+        '\$${realPrice.toStringAsFixed(2)}}',
         style: const TextStyle(
           fontSize: 11,
           color: Colors.grey,

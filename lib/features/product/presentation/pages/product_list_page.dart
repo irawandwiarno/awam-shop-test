@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:provider/provider.dart';
 import 'package:shop_awan/core/constants/app_constant.dart';
+import 'package:shop_awan/core/constants/app_images.dart';
 import 'package:shop_awan/helper/gap.dart';
 import '../providers/product_provider.dart';
 import '../widgets/product_card.dart';
@@ -31,7 +32,8 @@ class _ProductListPageState extends State<ProductListPage> {
   }
 
   void _onScroll() {
-    if (_scrollCtrl.position.pixels >= _scrollCtrl.position.maxScrollExtent - 200) {
+    if (_scrollCtrl.position.pixels >=
+        _scrollCtrl.position.maxScrollExtent - 200) {
       context.read<ProductProvider>().loadMore();
     }
   }
@@ -51,55 +53,7 @@ class _ProductListPageState extends State<ProductListPage> {
       ),
       builder: (_) => Padding(
         padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(width: 40, height: 4, decoration: BoxDecoration(
-              color: Colors.grey.shade300,
-              borderRadius: BorderRadius.circular(2),
-            )),
-            Gap.h(20),
-            const Icon(Icons.warning_amber_rounded, size: 48, color: Colors.orange),
-            Gap.h(12),
-            const Text('Delete product?',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            Gap.h(8),
-            Text('"$title" will be permanently removed.',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.grey)),
-            Gap.h(24),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () async {
-                  Navigator.pop(context);
-                  final ok = await context.read<ProductProvider>().deleteProduct(id);
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                      content: Text(ok ? 'Product deleted' : 'Failed to delete'),
-                      backgroundColor: ok ? Colors.green : Colors.red,
-                    ));
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                child: const Text('Delete'),
-              ),
-            ),
-            const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
-              ),
-            ),
-          ],
-        ),
+        child: _DeleteSheetContent(title, context, id),
       ),
     );
   }
@@ -122,8 +76,27 @@ class _ProductListPageState extends State<ProductListPage> {
                 ),
                 onChanged: (v) => context.read<ProductProvider>().search(v),
               )
-            : const Text( AppConstant.APP_NAME,
-                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black87)),
+            : Container(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      AppImages.logoOrange,
+                      height: 35.0,
+                      width: 35.0,
+                    ),
+                    Gap.h(5),
+                    Text(
+                      "Shop",
+                      style: TextStyle(
+                          color: Colors.orange.shade600,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    )
+                  ],
+                ),
+              ),
         actions: [
           IconButton(
             icon: Icon(_showSearch ? Icons.close : Icons.search),
@@ -183,9 +156,9 @@ class _ProductListPageState extends State<ProductListPage> {
             child: MasonryGridView.count(
               controller: _scrollCtrl,
               padding: const EdgeInsets.all(16),
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
               itemCount: provider.products.length + (provider.hasMore ? 2 : 0),
               itemBuilder: (context, index) {
                 if (index >= provider.products.length) {
@@ -199,13 +172,71 @@ class _ProductListPageState extends State<ProductListPage> {
                     '/product-detail',
                     arguments: product.id,
                   ),
-                  onDelete: () => _deleteProduct(context, product.id, product.title),
+                  onDelete: () =>
+                      _deleteProduct(context, product.id, product.title),
                 );
               },
             ),
           );
         },
       ),
+    );
+  }
+
+  Widget _DeleteSheetContent(String title, BuildContext context, int id) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: Colors.grey.shade300,
+              borderRadius: BorderRadius.circular(2),
+            )),
+        Gap.v(20),
+        const Icon(Icons.warning_amber_rounded, size: 48, color: Colors.orange),
+        Gap.v(12),
+        const Text('Delete product?',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        Gap.v(8),
+        Text('"$title" will be permanently removed.',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.grey)),
+        Gap.v(24),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(context);
+              final ok =
+                  await context.read<ProductProvider>().deleteProduct(id);
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                  content: Text(ok ? 'Product deleted' : 'Failed to delete'),
+                  backgroundColor: ok ? Colors.green : Colors.red,
+                ));
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+            child: const Text('Delete'),
+          ),
+        ),
+        Gap.v(8),
+        SizedBox(
+          width: double.infinity,
+          child: TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+          ),
+        ),
+      ],
     );
   }
 }

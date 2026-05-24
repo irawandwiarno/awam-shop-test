@@ -39,6 +39,8 @@ class ProductModel extends Product {
         'title': title,
         'description': description,
         'price': price,
+        'discountPercentage': discountPercentage,
+        'rating': rating,
         'stock': stock,
         'brand': brand,
         'category': category,

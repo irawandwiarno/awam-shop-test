@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shop_awan/core/constants/app_constant.dart';
+import 'package:shop_awan/core/constants/app_images.dart';
+import 'package:shop_awan/features/product/presentation/widgets/animated_logo.dart';
 import 'package:shop_awan/helper/gap.dart';
 
 class SplashPage extends StatefulWidget {
@@ -42,9 +44,8 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.storefront_rounded, size: 80, color: Colors.white),
-              SizedBox(height: 16),
-              Text(
+              AnimatedLogo(),
+              const Text(
                 AppConstant.APP_NAME,
                 style: TextStyle(
                   color: Colors.white,

@@ -52,4 +52,10 @@ class Product {
       images: images ?? this.images,
     );
   }
+
+  double get realPrice {
+    return price / (1 - (discountPercentage / 100));
+  }
+
+  bool get hasDiscount => discountPercentage > 0;
 }

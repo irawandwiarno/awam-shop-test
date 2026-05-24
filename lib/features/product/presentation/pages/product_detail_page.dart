@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -63,7 +65,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 actions: [
                   IconButton(
                     icon: const Icon(Icons.share_outlined),
-                    color: Colors.black87,
+                    color: Colors.orange.shade500,
                     onPressed: () {
                       Share.share(
                         '${product.title}\n\nPrice: \$${product.price}\n\n${product.description}',
@@ -73,7 +75,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.edit_outlined),
-                    color: Colors.black87,
+                    color: Colors.orange.shade500,
                     onPressed: () => Navigator.pushNamed(
                       context,
                       '/product-form',
@@ -82,13 +84,21 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                   ),
                 ],
                 flexibleSpace: FlexibleSpaceBar(
-                  background: CachedNetworkImage(
-                    imageUrl: product.thumbnail,
-                    fit: BoxFit.cover,
-                    placeholder: (_, __) =>
-                        Container(color: Colors.grey.shade100),
-                    errorWidget: (_, __, ___) => const Icon(Icons.broken_image),
-                  ),
+                  background: product.thumbnail.startsWith('http')
+                      ? CachedNetworkImage(
+                          imageUrl: product.thumbnail,
+                          fit: BoxFit.cover,
+                          placeholder: (_, __) =>
+                              Container(color: Colors.grey.shade100),
+                          errorWidget: (_, __, ___) =>
+                              const Icon(Icons.broken_image),
+                        )
+                      : Image.file(
+                          File(product.thumbnail),
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) =>
+                              const Icon(Icons.broken_image),
+                        ),
                 ),
               ),
               SliverToBoxAdapter(

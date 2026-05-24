@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:shop_awan/features/product/domain/usecases/get_categories_usecase.dart';
 import '../../../../core/constants/api_constants.dart';
@@ -46,7 +48,6 @@ class ProductProvider extends ChangeNotifier {
 
   List<String> _categories = [];
   List<String> get categories => _categories;
-
 
   String _errorMessage = '';
   String get errorMessage => _errorMessage;
@@ -163,9 +164,15 @@ class ProductProvider extends ChangeNotifier {
     try {
       _selectedProduct = await _getDetail(id);
       _detailState = ViewState.success;
-    } on Failure catch (f) {
-      _errorMessage = f.message;
-      _detailState = ViewState.error;
+    } on Failure catch (_) {
+      final local = _products.where((p) => p.id == id).firstOrNull;
+      if (local != null) {
+        _selectedProduct = local;
+        _detailState = ViewState.success;
+      } else {
+        _errorMessage = 'Product not found';
+        _detailState = ViewState.error;
+      }
     }
     notifyListeners();
   }
@@ -214,15 +221,28 @@ class ProductProvider extends ChangeNotifier {
   Future<bool> deleteProduct(int id) async {
     try {
       await _deleteProduct(id);
-      _products = _products.where((p) => p.id != id).toList();
-      if (_products.isEmpty) _listState = ViewState.empty;
-      notifyListeners();
-      return true;
-    } on Failure catch (f) {
-      _errorMessage = f.message;
-      notifyListeners();
-      return false;
+    } on Failure catch (_) {
+      final exists = _products.any((p) => p.id == id);
+      if (!exists) {
+        _errorMessage = 'Product not found';
+        notifyListeners();
+        return false;
+      }
     }
+
+    // Hapus file gambar lokal jika ada
+    final product = _products.firstWhere((p) => p.id == id);
+    final thumbnail = product.thumbnail;
+    if (!thumbnail.startsWith('http')) {
+      final file = File(thumbnail);
+      if (await file.exists()) await file.delete();
+    }
+
+    _products = _products.where((p) => p.id != id).toList();
+    if (_products.isEmpty) _listState = ViewState.empty;
+
+    notifyListeners();
+    return true;
   }
 
   Future<void> fetchCategories() async {
