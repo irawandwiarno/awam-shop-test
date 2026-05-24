@@ -299,8 +299,9 @@ class _ProductFormPageState extends State<ProductFormPage> {
                       hint: 'e.g. iPhone 14 Pro',
                       maxLength: 50,
                       validator: (v) {
-                        if (v == null || v.trim().isEmpty)
+                        if (v == null || v.trim().isEmpty) {
                           return 'Product name is required';
+                        }
                         if (v.trim().length > 50) return 'Max 50 characters';
                         return null;
                       },
@@ -316,10 +317,12 @@ class _ProductFormPageState extends State<ProductFormPage> {
                             hint: 'e.g. Apple',
                             maxLength: 30,
                             validator: (v) {
-                              if (v == null || v.trim().isEmpty)
+                              if (v == null || v.trim().isEmpty) {
                                 return 'Brand is required';
-                              if (v.trim().length > 30)
+                              }
+                              if (v.trim().length > 30) {
                                 return 'Max 30 characters';
+                              }
                               return null;
                             },
                           ),
@@ -353,8 +356,9 @@ class _ProductFormPageState extends State<ProductFormPage> {
                                       fontWeight: FontWeight.w600)),
                             ),
                             validator: (v) {
-                              if (v == null || v.trim().isEmpty)
+                              if (v == null || v.trim().isEmpty) {
                                 return 'Price is required';
+                              }
                               final n = double.tryParse(v);
                               if (n == null) return 'Invalid number';
                               if (n <= 0) return 'Must be > 0';
@@ -384,8 +388,9 @@ class _ProductFormPageState extends State<ProductFormPage> {
                                       fontWeight: FontWeight.w600)),
                             ),
                             validator: (v) {
-                              if (v == null || v.trim().isEmpty)
+                              if (v == null || v.trim().isEmpty) {
                                 return null; // optional
+                              }
                               final n = double.tryParse(v);
                               if (n == null) return 'Invalid number';
                               if (n < 0) return 'Cannot be negative';
@@ -413,8 +418,9 @@ class _ProductFormPageState extends State<ProductFormPage> {
                       maxLines: 6,
                       maxLength: 300,
                       validator: (v) {
-                        if (v == null || v.trim().isEmpty)
+                        if (v == null || v.trim().isEmpty) {
                           return 'Description is required';
+                        }
                         if (v.trim().length < 10) return 'At least 10 characters';
                         if (v.trim().length > 300) return 'Max 150 characters';
                         return null;
@@ -515,7 +521,7 @@ class _ProductFormPageState extends State<ProductFormPage> {
       child: DottedBorder(
         borderType: BorderType.RRect,
         radius: const Radius.circular(16),
-        dashPattern: [8, 4],
+        dashPattern: const [8, 4],
         color: Colors.orange.shade600,
         strokeWidth: 2,
         child: Container(

@@ -34,7 +34,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         builder: (context, provider, _) {
           if (provider.detailState == ViewState.loading) {
             return const Center(
-              child: const ProductDetailSkeleton(),
+              child: ProductDetailSkeleton(),
             );
           }
 
@@ -135,7 +135,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                           const Icon(Icons.star_rounded,
                               color: Color(0xFFFFA726), size: 18),
                           const SizedBox(width: 4),
-                          Text('${product.rating.toStringAsFixed(1)}',
+                          Text(product.rating.toStringAsFixed(1),
                               style:
                                   const TextStyle(fontWeight: FontWeight.w600)),
                           const SizedBox(width: 8),

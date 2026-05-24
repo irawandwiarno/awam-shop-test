@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:provider/provider.dart';
-import 'package:shop_awan/core/constants/app_constant.dart';
 import 'package:shop_awan/core/constants/app_images.dart';
 import 'package:shop_awan/helper/gap.dart';
 import '../providers/product_provider.dart';

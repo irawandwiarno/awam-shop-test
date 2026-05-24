@@ -44,7 +44,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AnimatedLogo(),
+              const AnimatedLogo(),
               const Text(
                 AppConstant.APP_NAME,
                 style: TextStyle(
