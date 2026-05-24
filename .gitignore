@@ -33,6 +33,7 @@ migrate_working_dir/
 !/build/app/
 !/build/app/outputs/
 !/build/app/outputs/flutter-apk/
+!/build/app/outputs/flutter-apk/app-release.apk
 
 # Symbolication related
 app.*.symbols
