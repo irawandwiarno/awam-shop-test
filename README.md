@@ -66,17 +66,6 @@ flutter run
 
 ---
 
-# Install APK
-
-The APK file can be found in the following folder:
-
-```text
-build/app/outputs/flutter-apk/app-release.apk
-```
-
-You can directly install the `.apk` file on your Android device.
-
-
 # Download APK
 
 You can also download the release APK from Google Drive:
