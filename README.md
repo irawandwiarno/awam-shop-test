@@ -48,6 +48,13 @@ The application includes the following required features:
 git clone https://github.com/irawandwiarno/awan-shop-test
 ```
 
+# Download APK
+
+You can also download the release APK from Google Drive:
+
+[Download APK](https://drive.google.com/file/d/17hqIPJw9oTT2FRi1cJi6Cbv6F_g_6zH-/view?usp=sharing)
+
+
 ---
 
 ## Install Dependencies
