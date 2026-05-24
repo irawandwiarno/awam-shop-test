@@ -30,10 +30,6 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
-!/build/app/
-!/build/app/outputs/
-!/build/app/outputs/flutter-apk/
-!/build/app/outputs/flutter-apk/app-release.apk
 
 # Symbolication related
 app.*.symbols
