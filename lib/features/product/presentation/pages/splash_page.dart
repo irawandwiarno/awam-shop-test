@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shop_awan/core/constants/app_constant.dart';
-import 'package:shop_awan/core/constants/app_images.dart';
 import 'package:shop_awan/features/product/presentation/widgets/animated_logo.dart';
 import 'package:shop_awan/helper/gap.dart';
 
